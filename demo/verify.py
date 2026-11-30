@@ -7,6 +7,7 @@ from io import BytesIO
 from pathlib import Path
 
 import numpy as np
+import pandas as pd
 from PIL import Image, ImageOps
 import torch
 from streamlit.testing.v1 import AppTest
@@ -65,16 +66,24 @@ def main():
     app = AppTest.from_file(str(Path(__file__).with_name("app.py")), default_timeout=180).run()
     assert not app.exception, app.exception
     assert app.button[0].disabled
+    expected_records = len(pd.read_csv(ROOT / "outputs" / "split_manifest.csv"))
+    record_metric = next(metric for metric in app.metric if metric.label == "Image records")
+    assert record_metric.value == f"{expected_records:,}"
     app.radio[0].set_value("Test examples").run()
     assert not app.exception, app.exception
     assert not app.button[0].disabled
     app.button[0].click().run()
     assert not app.exception, app.exception
     assert not app.error, app.error
-    assert len(app.metric) == 2
-    assert app.metric[0].value in ("Low", "Medium", "High")
+    prediction_metric = next(
+        (metric for metric in app.metric if metric.label == "Estimated intensity"), None
+    )
+    assert prediction_metric is not None
+    assert prediction_metric.value in ("Low", "Medium", "High")
+    assert any(metric.label == "Top-class probability" for metric in app.metric)
     app.radio[0].set_value("Upload").run()
-    assert not app.metric, "Previous prediction remained after changing input"
+    assert not any(metric.label == "Estimated intensity" for metric in app.metric), \
+        "Previous prediction remained after changing input"
     print("PASS: UI empty state, held-out example inference, stale result clearing")
 
 

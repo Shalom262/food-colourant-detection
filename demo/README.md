@@ -50,6 +50,11 @@ source produces a visible error rather than a simulated prediction.
 3. Present the intensity estimate and the three class probabilities.
 4. Expand the colour-space panel to show the input and adaptive fusion weights.
 
+The interface also includes a **Dataset overview** tab with manifest-based split,
+intensity, sweet, device, lighting, and colouring counts, plus a **Method &
+interpretation** tab describing preprocessing and the model workflow. These are
+dataset record counts, not independent production batches or performance scores.
+
 CPU and CUDA use the notebook's PyTorch reference scan backend. CPU inference can
 be slow. Probabilities are not calibrated confidence; fusion weights are not
 chemical measurements. The sweet type is not predicted. Test examples use the
