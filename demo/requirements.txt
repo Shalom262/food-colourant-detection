@@ -9,3 +9,4 @@ pandas>=2
 Pillow>=10
 fvcore>=0.1.5
 packaging>=23
+reportlab>=4,<5

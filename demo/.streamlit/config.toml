@@ -1,10 +1,11 @@
 [theme]
 base = "light"
 primaryColor = "#146b5b"
-backgroundColor = "#f7f8fa"
+backgroundColor = "#f3f6f8"
 secondaryBackgroundColor = "#ffffff"
-textColor = "#183d39"
-font = "sans serif"
+textColor = "#19363b"
+font = "Arial"
+baseFontSize = 17
 chartCategoricalColors = ["#146b5b", "#78A99A", "#C7A66B", "#67849A", "#AA8178"]
 chartSequentialColors = [
     "#F1F7F5", "#E1EEE9", "#C9E0D7", "#AED0C5", "#91BFB1",

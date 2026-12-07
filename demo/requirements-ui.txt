@@ -4,3 +4,4 @@ streamlit>=1.65,<2
 numpy>=1.24,<2
 # Satisfy the notebook environment's optional mamba-ssm packaging requirement.
 setuptools>=68,<81
+reportlab>=4,<5
